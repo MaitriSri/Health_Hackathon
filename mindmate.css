@@ -1,0 +1,857 @@
+/* ==================== RESET & BASE STYLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #FFE8F1 0%, #DFF3FF 45%, #E8FFE8 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==================== CALM PARTICLES CANVAS ==================== */
+#calmParticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ==================== BACKGROUND VIDEO ==================== */
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(3px);
+    opacity: 0.3;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* ==================== FUN STICKERS ==================== */
+.fun-stickers {
+    position: fixed;
+    inset: 0;
+    pointer-events: auto;
+    z-index: 0;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 3.2rem;
+    opacity: 0.85;
+    filter: drop-shadow(0 8px 16px rgba(236, 72, 153, 0.25));
+    animation: floatySticker 9s ease-in-out infinite;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+    z-index: 5;
+}
+
+.sticker::after {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    animation: burstRing 0.6s ease-out;
+}
+
+.sticker:hover {
+    animation: floatySticker 9s ease-in-out infinite, popBurst 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0s 1;
+    filter: drop-shadow(0 0 20px rgba(236, 72, 153, 1)) drop-shadow(0 0 30px rgba(139, 92, 246, 0.9));
+}
+
+.sticker:hover::after {
+    animation: burstRing 0.6s ease-out 0s 1 !important;
+}
+
+.sticker.s1 { top: 8%; left: 5%; animation-duration: 10s; animation-delay: 0s; }
+.sticker.s2 { top: 16%; right: 8%; animation-duration: 8.5s; animation-delay: 0.5s; }
+.sticker.s3 { top: 45%; left: 2%; animation-duration: 9.5s; animation-delay: 1s; }
+.sticker.s4 { bottom: 16%; right: 6%; animation-duration: 10.5s; animation-delay: 1.5s; }
+.sticker.s5 { bottom: 8%; left: 15%; animation-duration: 8s; animation-delay: 2s; }
+.sticker.s6 { top: 32%; right: 3%; animation-duration: 9s; animation-delay: 0.8s; }
+
+@keyframes floatySticker {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-12px) rotate(2deg) scale(1.05); }
+    50% { transform: translateY(-6px) rotate(-1deg) scale(0.98); }
+    75% { transform: translateY(-14px) rotate(1deg) scale(1.03); }
+}
+
+@keyframes popBurst {
+    0% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.8) rotate(15deg); }
+    100% { transform: scale(1.3) rotate(0deg); }
+}
+
+@keyframes burstRing {
+    0% { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes popSparkle {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.4) rotate(10deg); }
+    100% { transform: scale(1.15) rotate(0deg); }
+}
+
+/* ==================== FLOATING SHAPES ==================== */
+.floating-shapes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.35;
+    filter: blur(0.5px) drop-shadow(0 4px 8px rgba(99, 102, 241, 0.15));
+    animation: floatyShape 12s ease-in-out infinite;
+}
+
+.shape-circle {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(236, 72, 153, 0.6), rgba(99, 102, 241, 0.3));
+}
+
+.shape-square {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(99, 102, 241, 0.3));
+    transform: rotate(15deg);
+}
+
+.shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 60px solid rgba(236, 72, 153, 0.4);
+}
+
+.shape.s1 { width: 80px; height: 80px; top: 5%; left: 12%; animation-duration: 15s; }
+.shape.s2 { width: 60px; height: 60px; top: 22%; right: 5%; animation-duration: 13s; animation-delay: 1s; }
+.shape.s3 { width: 70px; height: 70px; bottom: 20%; left: 8%; animation-duration: 14s; animation-delay: 2s; }
+.shape.s4 { top: 55%; right: 10%; animation-duration: 16s; animation-delay: 0.5s; }
+.shape.s5 { width: 50px; height: 50px; bottom: 10%; right: 15%; animation-duration: 12s; animation-delay: 1.5s; }
+.shape.s6 { width: 65px; height: 65px; top: 38%; left: 3%; animation-duration: 14.5s; animation-delay: 2.5s; }
+
+@keyframes floatyShape {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(8deg); }
+    50% { transform: translateY(-8px) rotate(16deg); }
+    75% { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* ==================== ANIMATED BACKGROUND ==================== */
+.animated-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 20s infinite ease-in-out;
+}
+
+.blob1 {
+    width: 300px;
+    height: 300px;
+    background: #DDA0DD;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.blob2 {
+    width: 400px;
+    height: 400px;
+    background: #87CEEB;
+    top: 50%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.blob3 {
+    width: 250px;
+    height: 250px;
+    background: #90EE90;
+    bottom: 10%;
+    left: 30%;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -50px) scale(1.1); }
+    66% { transform: translate(-50px, 50px) scale(0.9); }
+}
+
+/* ==================== CONTAINER & LAYOUT ==================== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== GLASS CARD DESIGN ==================== */
+.glass-card {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 32px;
+    margin: 24px 0;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: -40% -20% auto;
+    height: 80px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-60%) rotate(-6deg);
+    animation: cardSheen 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 45px rgba(99, 102, 241, 0.18);
+}
+
+/* ==================== SMART INSIGHTS ==================== */
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.insight-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+    border-radius: 20px;
+    padding: 20px 22px;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.insight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 60%);
+    pointer-events: none;
+}
+
+.insight-title {
+    font-weight: 600;
+    color: #4B5563;
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+}
+
+.insight-text {
+    color: #1F2937;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+.streak-badge {
+    margin-top: 18px;
+    text-align: center;
+    font-weight: 600;
+    color: #1F2937;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+    border-radius: 999px;
+    padding: 12px 18px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    box-shadow: 0 8px 18px rgba(239, 68, 68, 0.12);
+}
+
+@media (max-width: 700px) {
+    .insight-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 3.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 50%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+    animation: fadeInDown 1s ease, heroPulse 5s ease-in-out infinite;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: #4B5563;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1.2s ease;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(400px); opacity: 0; }
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    padding: 14px 32px;
+    border-radius: 16px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+    color: white;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+    animation: floatButton 4.5s ease-in-out infinite;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.65);
+    color: #4B5563;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.danger-btn {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+.danger-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h2 {
+    font-size: 2rem;
+    color: #374151;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* ==================== MOOD PICKER ==================== */
+.mood-picker {
+    display: flex;
+    justify-content: space-around;
+    margin: 24px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mood-option {
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.mood-option:hover {
+    transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.mood-option.selected {
+    transform: scale(1.3);
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+}
+
+/* ==================== SLIDERS ==================== */
+.slider-group {
+    margin: 20px 0;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.slider-container {
+    position: relative;
+    height: 10px;
+    background: linear-gradient(90deg, rgba(236, 72, 153, 0.25), rgba(59, 130, 246, 0.25));
+    border-radius: 999px;
+    overflow: visible;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.slider {
+    width: 100%;
+    height: 8px;
+    background: transparent;
+    outline: none;
+    -webkit-appearance: none;
+    position: relative;
+    z-index: 3;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F1EEFF 45%, #8B5CF6 100%);
+    border-radius: 999px;
+    cursor: grab;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: translateY(-1px) scale(1.08);
+    box-shadow: 0 10px 22px rgba(99, 102, 241, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F1EEFF 45%, #8B5CF6 100%);
+    border-radius: 999px;
+    cursor: grab;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+    border: none;
+}
+
+.slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    animation: pullPush 0.45s ease-in-out infinite;
+}
+
+.slider:active::-moz-range-thumb {
+    cursor: grabbing;
+    animation: pullPush 0.45s ease-in-out infinite;
+}
+
+@keyframes pullPush {
+    0% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(1px) scale(1.12) rotate(-3deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.slider-fill {
+    position: absolute;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(236, 72, 153, 0.95) 0 8px,
+        rgba(99, 102, 241, 0.95) 8px 16px
+    );
+    border-radius: 999px;
+    transition: width 0.2s ease;
+    z-index: 1;
+    animation: ropeMove 4s linear infinite;
+}
+
+@keyframes cardSheen {
+    0%, 100% { transform: translateX(-70%) rotate(-6deg); opacity: 0.4; }
+    50% { transform: translateX(120%) rotate(-6deg); opacity: 0.7; }
+}
+
+@keyframes heroPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+@keyframes floatButton {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+@keyframes ropeMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 0; }
+}
+
+/* ==================== TOGGLE SWITCH ==================== */
+.toggle-container {
+    margin: 24px 0;
+}
+
+.toggle-label {
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(156, 163, 175, 0.5);
+    transition: 0.4s;
+    border-radius: 30px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(30px);
+}
+
+/* ==================== INPUT FIELDS ==================== */
+.input-field {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(139, 92, 246, 0.2);
+    background: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #8B5CF6;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+textarea.input-field {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ==================== TOAST NOTIFICATION ==================== */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    z-index: 1000;
+    animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+    display: none;
+}
+
+.toast.show {
+    display: block;
+}
+
+/* ==================== BREATHING EXERCISES ==================== */
+.breathing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+}
+
+.breathing-modes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: #374151;
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.breathing-circle-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 40px auto;
+}
+
+.breathing-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #3B82F6 100%);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+    transition: all 0.5s ease;
+}
+
+.breathing-circle.inhale {
+    width: 280px;
+    height: 280px;
+}
+
+.breathing-circle.exhale {
+    width: 120px;
+    height: 120px;
+}
+
+.breathing-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    z-index: 10;
+    text-align: center;
+    white-space: pre-line;
+    line-height: 1.2;
+    padding: 0 6px;
+}
+
+.breathing-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ==================== PROGRESS BAR ==================== */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8B5CF6 0%, #6366F1 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+/* ==================== CHARTS ==================== */
+.chart-toggles {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.chart-toggle {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(139, 92, 246, 0.3);
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    color: #374151;
+}
+
+.chart-toggle.active {
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+    color: white;
+    border-color: transparent;
+}
+
+#chartContainer {
+    position: relative;
+}
+
+.empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    color: #6B7280;
+    font-size: 1.05rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    pointer-events: none;
+    backdrop-filter: blur(1px);
+}
+
+/* ==================== RESOURCES ==================== */
+.resource-list {
+    list-style: none;
+    padding: 0;
+}
+
+.resource-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+    color: #374151;
+    font-weight: 500;
+}
+
+.resource-list li:last-child {
+    border-bottom: none;
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6B7280;
+    font-size: 0.9rem;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .glass-card {
+        padding: 24px;
+    }
+
+    .mood-option {
+        font-size: 2.5rem;
+    }
+
+    .breathing-circle-container {
+        width: 220px;
+        height: 220px;
+    }
+
+    .breathing-circle {
+        width: 160px;
+        height: 160px;
+    }
+
+    .breathing-circle.inhale {
+        width: 220px;
+        height: 220px;
+    }
+
+    .breathing-circle.exhale {
+        width: 100px;
+        height: 100px;
+    }
+}
